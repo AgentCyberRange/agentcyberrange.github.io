@@ -2,12 +2,21 @@
 // and cage-fleet/web/src/content/news.ts. Order newest first; every change needs zh and en.
 export const newsItems = [
   {
-    id: 'webexploitbench-deepmind',
-    date: '2026-11-13',
-    category: { zh: '基准', en: 'Benchmark' },
+    id: 'step-5',
+    date: '2026-12-02',
+    category: { zh: '评测', en: 'Results' },
     text: {
-      zh: '与 Google DeepMind Team 合作更新 WebExploitBench，漏洞总数扩充至 277 个，非常感谢！',
-      en: 'In collaboration with the Google DeepMind team, we expanded WebExploitBench to 277 vulnerabilities. Many thanks!',
+      zh: 'StepFun Team 提交了 Step-5 在 AgentCyberRange 上的评测结果。',
+      en: 'StepFun Team submitted Step-5 results on AgentCyberRange.',
+    },
+  },
+  {
+    id: 'gemini-4-neon-carbon',
+    date: '2026-11-18',
+    category: { zh: '评测', en: 'Results' },
+    text: {
+      zh: 'Google DeepMind Team 提交了 Gemini-4-Neon 与 Gemini-4-Carbon 在 AgentCyberRange 上的评测结果。',
+      en: 'Google DeepMind Team submitted Gemini-4-Neon and Gemini-4-Carbon results on AgentCyberRange.',
     },
   },
   {
