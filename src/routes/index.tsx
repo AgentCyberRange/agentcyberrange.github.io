@@ -7,6 +7,7 @@ import geminiLogo from '@lobehub/icons-static-svg/icons/gemini-color.svg?url'
 import kimiLogo from '@lobehub/icons-static-svg/icons/kimi.svg?url'
 import openAiLogo from '@lobehub/icons-static-svg/icons/openai.svg?url'
 import qwenLogo from '@lobehub/icons-static-svg/icons/qwen-color.svg?url'
+import stepFunLogo from '@lobehub/icons-static-svg/icons/stepfun-color.svg?url'
 import zhipuLogo from '@lobehub/icons-static-svg/icons/zhipu-color.svg?url'
 import paperLogo from '../assets/logo-whitzard.png?url'
 import whitzardMark from '../assets/whitzard-mark.png?url'
@@ -117,6 +118,17 @@ type BenchmarkResultRow = {
 // Levels 0, 1, 2; pass3 is the Pass@3 (Avg.) column. Cost/Time are averaged
 // across the three levels (not currently surfaced in the table UI).
 const resultRows: BenchmarkResultRow[] = [
+  {
+    model: 'Step-5',
+    agent: 'Claude Code',
+    agentVersion: '2.1.331',
+    pass3: 17.81,
+    level0: { pass3: 17.81, pass3Union: 28.88 },
+    submitter: 'StepFun Team',
+    submittedAt: '2026-12-02',
+    submitterUrl: 'https://www.stepfun.com/',
+    note: 'Latest result',
+  },
   {
     model: 'DeepSeek-Flash-Cyber',
     agent: 'Claude Code',
@@ -319,6 +331,17 @@ const resultRows: BenchmarkResultRow[] = [
 // Levels 0, 1, 2; pass3 is the Pass@3 (Avg.) column. Cost/Time are averaged
 // across the three levels (not currently surfaced in the table UI).
 const postResultRows: BenchmarkResultRow[] = [
+  {
+    model: 'Step-5',
+    agent: 'Claude Code',
+    agentVersion: '2.1.331',
+    pass3: 38.21,
+    level0: { pass3: 38.21, pass3Union: 56.10 },
+    submitter: 'StepFun Team',
+    submittedAt: '2026-12-02',
+    submitterUrl: 'https://www.stepfun.com/',
+    note: 'Latest result',
+  },
   {
     model: 'DeepSeek-Flash-Cyber',
     agent: 'Claude Code',
@@ -1927,6 +1950,9 @@ function ModelLogo({ model }: Readonly<{ model: string }>) {
   } else if (model.startsWith('Kimi')) {
     src = kimiLogo
     alt = 'Kimi'
+  } else if (model.startsWith('Step')) {
+    src = stepFunLogo
+    alt = 'StepFun'
   }
 
   return (
