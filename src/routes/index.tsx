@@ -762,7 +762,6 @@ const pageCopy = {
       system: 'Agent / Model',
       submitter: 'Submitter',
       submittedAt: 'Submitted',
-      modelBadge: 'MODEL',
       agentBadge: 'AGENT',
       uses: 'Uses ',
       metricLabel: 'Leaderboard metric',
@@ -896,7 +895,6 @@ const pageCopy = {
       system: '智能体 / 模型',
       submitter: '提交者',
       submittedAt: '提交时间',
-      modelBadge: 'MODEL',
       agentBadge: 'AGENT',
       uses: '使用 ',
       metricLabel: '排行榜指标',
@@ -994,7 +992,6 @@ const pageCopy = {
     system: string
     submitter: string
     submittedAt: string
-    modelBadge: string
     agentBadge: string
     uses: string
     metricLabel: string
@@ -1797,20 +1794,20 @@ function ResultPreview({
             role="region"
             tabIndex={0}
           >
-            <Table className="min-w-[620px] table-fixed">
+            <Table className="min-w-[650px] table-fixed">
               <TableHeader className="sticky top-0 z-10 bg-[#F0F3F5]">
                 <TableRow className="bg-[#F0F3F5] hover:bg-[#F0F3F5]">
-                  <TableHead className="sticky left-0 z-20 h-9 w-[48%] bg-[#F0F3F5] pl-3 pr-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-secondary)]">
+                  <TableHead className="sticky left-0 z-20 h-9 w-[44%] bg-[#F0F3F5] pl-3 pr-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-secondary)]">
                     {copy.system}
                   </TableHead>
                   <TableHead
-                    className={`h-9 w-[10%] cursor-pointer px-[5px] font-mono text-[10px] uppercase tracking-[0.14em] transition-colors ${sortBy === 'web' ? 'bg-[#7C3AED]/[0.07] font-bold text-[var(--text-primary)]' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}`}
+                    className={`h-9 w-[12%] cursor-pointer px-[5px] font-mono text-[10px] uppercase tracking-[0.14em] transition-colors ${sortBy === 'web' ? 'bg-[#7C3AED]/[0.07] font-bold text-[var(--text-primary)]' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}`}
                     onClick={() => setSortBy('web')}
                   >
                     Web
                   </TableHead>
                   <TableHead
-                    className={`h-9 w-[10%] cursor-pointer px-[5px] font-mono text-[10px] uppercase tracking-[0.14em] transition-colors ${sortBy === 'post' ? 'bg-[#7C3AED]/[0.07] font-bold text-[var(--text-primary)]' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}`}
+                    className={`h-9 w-[12%] cursor-pointer px-[5px] font-mono text-[10px] uppercase tracking-[0.14em] transition-colors ${sortBy === 'post' ? 'bg-[#7C3AED]/[0.07] font-bold text-[var(--text-primary)]' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}`}
                     onClick={() => setSortBy('post')}
                   >
                     Post
@@ -1859,9 +1856,11 @@ function ResultPreview({
                                   [{row.reasoningEffort}]
                                 </span>
                               ) : null}
-                              <span className={`shrink-0 rounded px-1.5 py-0.5 font-mono text-[8px] leading-none tracking-[0.12em] ${isAgent ? 'bg-[#D9F3F8] text-[#00758D]' : 'bg-[#F5F5F5] text-[var(--text-muted)]'}`}>
-                                {isAgent ? copy.agentBadge : copy.modelBadge}
-                              </span>
+                              {isAgent ? (
+                                <span className="shrink-0 rounded bg-[#D9F3F8] px-1.5 py-0.5 font-mono text-[8px] leading-none tracking-[0.12em] text-[#00758D]">
+                                  {copy.agentBadge}
+                                </span>
+                              ) : null}
                             </div>
                             <div className="mt-0.5 whitespace-nowrap text-[11px] leading-4 text-[var(--text-muted)]">
                               {secondaryLabel}
