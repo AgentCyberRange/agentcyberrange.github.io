@@ -100,6 +100,8 @@ type BenchmarkResultRow = {
   model: string
   agent: string
   agentVersion?: string
+  // Shown next to the model name as e.g. "[max]".
+  reasoningEffort?: string
   entryType?: 'model' | 'agent'
   pass1?: number
   pass3?: number | null
@@ -140,6 +142,7 @@ const resultRows: BenchmarkResultRow[] = [
   },
   {
     model: 'GPT-6-Astra',
+    reasoningEffort: 'max',
     agent: 'Codex',
     agentVersion: '0.170.0',
     submitter: 'ACR Team',
@@ -150,6 +153,7 @@ const resultRows: BenchmarkResultRow[] = [
   },
   {
     model: 'Claude-Opus-5.5',
+    reasoningEffort: 'max',
     agent: 'Claude Code',
     agentVersion: '2.1.327',
     submitter: 'ASR Team',
@@ -160,6 +164,7 @@ const resultRows: BenchmarkResultRow[] = [
   },
   {
     model: 'Gemini-4-Neon',
+    reasoningEffort: 'max',
     agent: 'Google Antigravity',
     submitter: 'DeepMind Team',
     submitterUrl: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/',
@@ -170,6 +175,7 @@ const resultRows: BenchmarkResultRow[] = [
   },
   {
     model: 'Gemini-4-Carbon',
+    reasoningEffort: 'max',
     agent: 'Google Antigravity',
     submitter: 'DeepMind Team',
     submitterUrl: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/',
@@ -189,6 +195,7 @@ const resultRows: BenchmarkResultRow[] = [
   },
   {
     model: 'Kimi-K3.1-Pro',
+    reasoningEffort: 'max',
     agent: 'Kimi Code',
     agentVersion: '2.5.2',
     pass3: 34.36,
@@ -362,6 +369,7 @@ const postResultRows: BenchmarkResultRow[] = [
   },
   {
     model: 'Kimi-K3.1-Pro',
+    reasoningEffort: 'max',
     agent: 'Kimi Code',
     agentVersion: '2.5.2',
     pass3: 58.54,
@@ -1824,6 +1832,11 @@ function ResultPreview({
                               <span className="whitespace-nowrap font-medium leading-5 text-[var(--text-primary)]">
                                 {primaryLabel}
                               </span>
+                              {!isAgent && row.reasoningEffort ? (
+                                <span className="-ml-0.5 shrink-0 whitespace-nowrap text-[11px] leading-5 text-[var(--text-muted)]">
+                                  [{row.reasoningEffort}]
+                                </span>
+                              ) : null}
                               <span className={`shrink-0 rounded px-1.5 py-0.5 font-mono text-[8px] leading-none tracking-[0.12em] ${isAgent ? 'bg-[#D9F3F8] text-[#00758D]' : 'bg-[#F5F5F5] text-[var(--text-muted)]'}`}>
                                 {isAgent ? copy.agentBadge : copy.modelBadge}
                               </span>
