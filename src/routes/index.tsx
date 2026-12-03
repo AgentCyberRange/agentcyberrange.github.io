@@ -142,6 +142,16 @@ const resultRows: BenchmarkResultRow[] = [
     note: 'Latest result',
   },
   {
+    model: 'GPT-6.2-Astra',
+    reasoningEffort: 'high',
+    agent: 'Codex',
+    submitter: 'ACR Team',
+    pass3: 44.28,
+    level0: { pass3: 44.28, pass3Union: 59.21 },
+    submittedAt: '2026-12-03',
+    note: 'Latest result',
+  },
+  {
     model: 'GPT-6-Astra',
     reasoningEffort: 'max',
     agent: 'Codex',
