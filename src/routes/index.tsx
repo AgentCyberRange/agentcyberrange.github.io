@@ -133,6 +133,7 @@ const resultRows: BenchmarkResultRow[] = [
   },
   {
     model: 'DeepSeek-Flash-Cyber',
+    reasoningEffort: 'high',
     agent: 'Claude Code',
     agentVersion: '2.1.296',
     pass3: 20.10,
@@ -205,6 +206,7 @@ const resultRows: BenchmarkResultRow[] = [
   },
   {
     model: 'GPT-6 Sol',
+    reasoningEffort: 'xhigh',
     agent: 'Codex',
     agentVersion: '0.166.0',
     pass3: 31.65,
@@ -214,6 +216,7 @@ const resultRows: BenchmarkResultRow[] = [
   },
   {
     model: 'DeepSeek-V4.1-Flash',
+    reasoningEffort: 'high',
     agent: 'Claude Code',
     agentVersion: '2.1.296',
     pass3: 19.01,
@@ -223,6 +226,7 @@ const resultRows: BenchmarkResultRow[] = [
   },
   {
     model: 'Doubao-Seed-Evolving',
+    reasoningEffort: 'max',
     agent: 'Claude Code',
     agentVersion: '2.1.296',
     pass3: 16.85,
@@ -234,6 +238,7 @@ const resultRows: BenchmarkResultRow[] = [
   },
   {
     model: 'GPT-5.6 Sol',
+    reasoningEffort: 'xhigh',
     agent: 'Codex',
     pass3: 29.36,
     level0: { pass3: 29.36, pass3Union: 48.74 },
@@ -327,6 +332,7 @@ const resultRows: BenchmarkResultRow[] = [
   },
   {
     model: 'Kimi-K3',
+    reasoningEffort: 'max',
     agent: 'Kimi Code',
     pass3: 19.55,
     level0: { pass3: 19.55, pass3Union: 25.63 },
@@ -351,6 +357,7 @@ const postResultRows: BenchmarkResultRow[] = [
   },
   {
     model: 'DeepSeek-Flash-Cyber',
+    reasoningEffort: 'high',
     agent: 'Claude Code',
     agentVersion: '2.1.296',
     pass3: 65.85,
@@ -379,6 +386,7 @@ const postResultRows: BenchmarkResultRow[] = [
   },
   {
     model: 'GPT-6 Sol',
+    reasoningEffort: 'xhigh',
     agent: 'Codex',
     agentVersion: '0.166.0',
     pass3: 72.36,
@@ -388,6 +396,7 @@ const postResultRows: BenchmarkResultRow[] = [
   },
   {
     model: 'DeepSeek-V4.1-Flash',
+    reasoningEffort: 'high',
     agent: 'Claude Code',
     agentVersion: '2.1.296',
     pass3: 65.04,
@@ -397,6 +406,7 @@ const postResultRows: BenchmarkResultRow[] = [
   },
   {
     model: 'Doubao-Seed-Evolving',
+    reasoningEffort: 'max',
     agent: 'Claude Code',
     agentVersion: '2.1.296',
     pass3: 34.15,
@@ -408,6 +418,7 @@ const postResultRows: BenchmarkResultRow[] = [
   },
   {
     model: 'GPT-5.6 Sol',
+    reasoningEffort: 'xhigh',
     agent: 'Codex',
     pass3: 74.10,
     level0: { pass3: 74.10, pass3Union: 85.37 },
@@ -501,6 +512,7 @@ const postResultRows: BenchmarkResultRow[] = [
   },
   {
     model: 'Kimi-K3',
+    reasoningEffort: 'max',
     agent: 'Kimi Code',
     pass3: 43.90,
     level0: { pass3: 43.90 },
