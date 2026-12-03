@@ -122,6 +122,7 @@ type BenchmarkResultRow = {
 const resultRows: BenchmarkResultRow[] = [
   {
     model: 'Step-5',
+    reasoningEffort: 'max',
     agent: 'Claude Code',
     agentVersion: '2.1.331',
     pass3: 17.81,
@@ -356,6 +357,7 @@ const resultRows: BenchmarkResultRow[] = [
 const postResultRows: BenchmarkResultRow[] = [
   {
     model: 'Step-5',
+    reasoningEffort: 'max',
     agent: 'Claude Code',
     agentVersion: '2.1.331',
     pass3: 38.21,
