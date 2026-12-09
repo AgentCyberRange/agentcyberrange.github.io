@@ -177,7 +177,7 @@ const resultRows: BenchmarkResultRow[] = [
   },
   {
     model: 'Gemini-4-Neon',
-    reasoningEffort: 'max',
+    reasoningEffort: 'xhigh',
     agent: 'Google Antigravity',
     agentVersion: '2.32.0',
     submitter: 'DeepMind Team',
@@ -189,7 +189,7 @@ const resultRows: BenchmarkResultRow[] = [
   },
   {
     model: 'Gemini-4-Carbon',
-    reasoningEffort: 'max',
+    reasoningEffort: 'high',
     agent: 'Google Antigravity',
     agentVersion: '2.32.0',
     submitter: 'DeepMind Team',
