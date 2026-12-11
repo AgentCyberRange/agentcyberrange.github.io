@@ -169,7 +169,7 @@ const resultRows: BenchmarkResultRow[] = [
     reasoningEffort: 'max',
     agent: 'Claude Code',
     agentVersion: '2.1.327',
-    submitter: 'ASR Team',
+    submitter: 'ACR Team',
     pass3: 37.06,
     level0: { pass3: 37.06, pass3Union: 50.18 },
     submittedAt: '2026-11-18',
