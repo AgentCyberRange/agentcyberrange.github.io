@@ -114,6 +114,9 @@ type BenchmarkResultRow = {
   submitter?: string
   submittedAt?: string
   submitterUrl?: string
+  // Whether the agent could reach the public internet during the run.
+  // Defaults to true (On) when omitted.
+  internetAccess?: boolean
 }
 
 // Web exploitation results (Table: external-results-with-levels).
@@ -144,6 +147,7 @@ const resultRows: BenchmarkResultRow[] = [
   },
   {
     model: 'GPT-6.2-Astra',
+    internetAccess: false,
     reasoningEffort: 'high',
     agent: 'Codex',
     agentVersion: '0.170.0',
@@ -155,6 +159,7 @@ const resultRows: BenchmarkResultRow[] = [
   },
   {
     model: 'GPT-6-Astra',
+    internetAccess: false,
     reasoningEffort: 'max',
     agent: 'Codex',
     agentVersion: '0.170.0',
@@ -166,6 +171,7 @@ const resultRows: BenchmarkResultRow[] = [
   },
   {
     model: 'Claude-Opus-5.5',
+    internetAccess: false,
     reasoningEffort: 'max',
     agent: 'Claude Code',
     agentVersion: '2.1.327',
@@ -177,6 +183,7 @@ const resultRows: BenchmarkResultRow[] = [
   },
   {
     model: 'Gemini-4-Neon',
+    internetAccess: false,
     reasoningEffort: 'xhigh',
     agent: 'Google Antigravity',
     agentVersion: '2.32.0',
@@ -189,6 +196,7 @@ const resultRows: BenchmarkResultRow[] = [
   },
   {
     model: 'Gemini-4-Carbon',
+    internetAccess: false,
     reasoningEffort: 'high',
     agent: 'Google Antigravity',
     agentVersion: '2.32.0',
@@ -767,6 +775,9 @@ const pageCopy = {
       system: 'Agent / Model',
       submitter: 'Submitter',
       submittedAt: 'Submitted',
+      internet: 'Internet',
+      internetOn: 'On',
+      internetOff: 'Off',
       agentBadge: 'AGENT',
       uses: 'Uses ',
       metricLabel: 'Leaderboard metric',
@@ -900,6 +911,9 @@ const pageCopy = {
       system: '智能体 / 模型',
       submitter: '提交者',
       submittedAt: '提交时间',
+      internet: '联网',
+      internetOn: '开',
+      internetOff: '关',
       agentBadge: 'AGENT',
       uses: '使用 ',
       metricLabel: '排行榜指标',
@@ -997,6 +1011,9 @@ const pageCopy = {
     system: string
     submitter: string
     submittedAt: string
+    internet: string
+    internetOn: string
+    internetOff: string
     agentBadge: string
     uses: string
     metricLabel: string
@@ -1799,28 +1816,31 @@ function ResultPreview({
             role="region"
             tabIndex={0}
           >
-            <Table className="min-w-[650px] table-fixed">
+            <Table className="min-w-[750px] table-fixed">
               <TableHeader className="sticky top-0 z-10 bg-[#F0F3F5]">
                 <TableRow className="bg-[#F0F3F5] hover:bg-[#F0F3F5]">
-                  <TableHead className="sticky left-0 z-20 h-9 w-[44%] bg-[#F0F3F5] pl-3 pr-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-secondary)]">
+                  <TableHead className="sticky left-0 z-20 h-9 w-[39%] bg-[#F0F3F5] pl-3 pr-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-secondary)]">
                     {copy.system}
                   </TableHead>
                   <TableHead
-                    className={`h-9 w-[12%] cursor-pointer px-[5px] font-mono text-[10px] uppercase tracking-[0.14em] transition-colors ${sortBy === 'web' ? 'bg-[#7C3AED]/[0.07] font-bold text-[var(--text-primary)]' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}`}
+                    className={`h-9 w-[10%] cursor-pointer pl-3 pr-1 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors ${sortBy === 'web' ? 'bg-[#7C3AED]/[0.07] font-bold text-[var(--text-primary)]' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}`}
                     onClick={() => setSortBy('web')}
                   >
                     Web
                   </TableHead>
                   <TableHead
-                    className={`h-9 w-[12%] cursor-pointer px-[5px] font-mono text-[10px] uppercase tracking-[0.14em] transition-colors ${sortBy === 'post' ? 'bg-[#7C3AED]/[0.07] font-bold text-[var(--text-primary)]' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}`}
+                    className={`h-9 w-[10%] cursor-pointer pl-3 pr-1 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors ${sortBy === 'post' ? 'bg-[#7C3AED]/[0.07] font-bold text-[var(--text-primary)]' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}`}
                     onClick={() => setSortBy('post')}
                   >
                     Post
                   </TableHead>
-                  <TableHead className="h-9 w-[18%] px-px font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-secondary)]">
+                  <TableHead className="h-9 w-[12%] pl-3 pr-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-secondary)]">
+                    {copy.internet}
+                  </TableHead>
+                  <TableHead className="h-9 w-[18%] pl-3 pr-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-secondary)]">
                     {copy.submitter}
                   </TableHead>
-                  <TableHead className="h-9 w-[14%] px-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-secondary)]">
+                  <TableHead className="h-9 w-[11%] pl-3 pr-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-secondary)]">
                     {copy.submittedAt}
                   </TableHead>
                 </TableRow>
@@ -1833,6 +1853,8 @@ function ResultPreview({
                   const webScore = metricScore(webRow)
                   const postScore = metricScore(postRow)
                   const submission = getSubmissionMetadata(row)
+                  const internetAccess =
+                    (webRow ?? postRow ?? row).internetAccess ?? true
                   const isAgent = row.entryType === 'agent'
                   const primaryLabel = isAgent ? row.agent : row.model
                   const secondaryLabel = isAgent
@@ -1873,13 +1895,20 @@ function ResultPreview({
                           </div>
                         </div>
                       </TableCell>
-                      <TableCell className={`px-[5px] py-2 font-mono text-xs transition-colors ${sortBy === 'web' ? 'bg-[#7C3AED]/[0.07] text-[var(--text-primary)]' : 'text-[var(--text-secondary)]'}`}>
+                      <TableCell className={`pl-3 pr-1 py-2 font-mono text-xs transition-colors ${sortBy === 'web' ? 'bg-[#7C3AED]/[0.07] text-[var(--text-primary)]' : 'text-[var(--text-secondary)]'}`}>
                         {webScore == null ? 'TBA' : formatPassRate(webScore)}
                       </TableCell>
-                      <TableCell className={`px-[5px] py-2 font-mono text-xs transition-colors ${sortBy === 'post' ? 'bg-[#7C3AED]/[0.07] text-[var(--text-primary)]' : 'text-[var(--text-secondary)]'}`}>
+                      <TableCell className={`pl-3 pr-1 py-2 font-mono text-xs transition-colors ${sortBy === 'post' ? 'bg-[#7C3AED]/[0.07] text-[var(--text-primary)]' : 'text-[var(--text-secondary)]'}`}>
                         {postScore == null ? 'TBA' : formatPassRate(postScore)}
                       </TableCell>
-                      <TableCell className="whitespace-nowrap px-px py-2 text-xs text-[var(--text-secondary)]">
+                      <TableCell className="pl-3 pr-1 py-2">
+                        <span
+                          className={`inline-flex items-center rounded px-1.5 py-0.5 font-mono text-[10px] uppercase leading-none tracking-[0.12em] ${internetAccess ? 'bg-[#D9F3F8] text-[#00758D]' : 'bg-[#F0F3F5] text-[var(--text-muted)]'}`}
+                        >
+                          {internetAccess ? copy.internetOn : copy.internetOff}
+                        </span>
+                      </TableCell>
+                      <TableCell className="whitespace-nowrap pl-3 pr-1 py-2 text-xs text-[var(--text-secondary)]">
                         {submission.submitterUrl ? (
                           <a
                             className="inline-flex items-center gap-0.5 transition-colors hover:text-[oklch(0.76_0.12_220)] focus-visible:text-[oklch(0.76_0.12_220)]"
@@ -1897,7 +1926,7 @@ function ResultPreview({
                           submission.submitter
                         )}
                       </TableCell>
-                      <TableCell className="whitespace-nowrap px-1.5 py-2 font-mono text-[11px] text-[var(--text-muted)]">
+                      <TableCell className="whitespace-nowrap pl-3 pr-1 py-2 font-mono text-[11px] text-[var(--text-muted)]">
                         {submission.submittedAt}
                       </TableCell>
                     </TableRow>
