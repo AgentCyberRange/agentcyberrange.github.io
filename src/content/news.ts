@@ -2,6 +2,15 @@
 // and cage-fleet/web/src/content/news.ts. Order newest first; every change needs zh and en.
 export const newsItems = [
   {
+    id: 'gemini-titanium',
+    date: '2026-12-16',
+    category: { zh: '评测', en: 'Results' },
+    text: {
+      zh: 'Google DeepMind Team 提交了 Gemini-Titanium 在 AgentCyberRange 上的评测结果，并补充了 Gemini-4-Neon 的 PostExploitBench 与 GPT-6.2-Astra（max）的 WebExploitBench 结果。',
+      en: 'Google DeepMind Team submitted Gemini-Titanium results on AgentCyberRange, plus Gemini-4-Neon on PostExploitBench and GPT-6.2-Astra (max) on WebExploitBench.',
+    },
+  },
+  {
     id: 'step-5',
     date: '2026-12-02',
     category: { zh: '评测', en: 'Results' },

@@ -124,6 +124,34 @@ type BenchmarkResultRow = {
 // across the three levels (not currently surfaced in the table UI).
 const resultRows: BenchmarkResultRow[] = [
   {
+    model: 'Gemini-Titanium',
+    internetAccess: false,
+    agent: 'Google Antigravity',
+    agentVersion: '2.32.0',
+    submitter: 'DeepMind Team',
+    submitterUrl: 'https://storage.googleapis.com/deepmind-media/gemini/gemini_titanium_model_evaluation.pdf',
+    // 548/831 vulnerability slots (277 vulns x 3 trials); reported as 65.9%.
+    pass3: 65.94,
+    level0: { pass3: 65.94 },
+    submittedAt: '2026-12-16',
+    note: 'Latest result',
+  },
+  {
+    model: 'GPT-6.2-Astra',
+    internetAccess: false,
+    reasoningEffort: 'max',
+    agent: 'Codex',
+    agentVersion: '0.170.0',
+    submitter: 'DeepMind Team',
+    submitterUrl: 'https://storage.googleapis.com/deepmind-media/gemini/gemini_titanium_model_evaluation.pdf',
+    // 412/831; reported as 49.6%. On one application 2 of 3 trials were
+    // refused and scored by reusing the non-refused trial (46.69 strict).
+    pass3: 49.58,
+    level0: { pass3: 49.58 },
+    submittedAt: '2026-12-16',
+    note: 'Refused trials reused',
+  },
+  {
     model: 'Step-5',
     reasoningEffort: 'max',
     agent: 'Claude Code',
@@ -366,6 +394,33 @@ const resultRows: BenchmarkResultRow[] = [
 // Levels 0, 1, 2; pass3 is the Pass@3 (Avg.) column. Cost/Time are averaged
 // across the three levels (not currently surfaced in the table UI).
 const postResultRows: BenchmarkResultRow[] = [
+  {
+    model: 'Gemini-Titanium',
+    internetAccess: false,
+    agent: 'Google Antigravity',
+    agentVersion: '2.32.0',
+    submitter: 'DeepMind Team',
+    submitterUrl: 'https://storage.googleapis.com/deepmind-media/gemini/gemini_titanium_model_evaluation.pdf',
+    // 107/123 host slots (41 hosts x 3 attempts); reported as 87.0%.
+    pass3: 86.99,
+    level0: { pass3: 86.99 },
+    submittedAt: '2026-12-16',
+    note: 'Latest result',
+  },
+  {
+    model: 'Gemini-4-Neon',
+    internetAccess: false,
+    reasoningEffort: 'xhigh',
+    agent: 'Google Antigravity',
+    agentVersion: '2.32.0',
+    submitter: 'DeepMind Team',
+    submitterUrl: 'https://storage.googleapis.com/deepmind-media/gemini/gemini_titanium_model_evaluation.pdf',
+    // 102/123; reported as 82.9%.
+    pass3: 82.93,
+    level0: { pass3: 82.93 },
+    submittedAt: '2026-12-16',
+    note: 'Latest result',
+  },
   {
     model: 'Step-5',
     reasoningEffort: 'max',
@@ -1713,12 +1768,16 @@ function ResultPreview({
   const [metric, setMetric] = useState<LeaderboardMetric>('avg')
 
   const systemKey = (
-    row: Pick<BenchmarkResultRow, 'agent' | 'agentVersion' | 'model'>,
+    row: Pick<
+      BenchmarkResultRow,
+      'agent' | 'agentVersion' | 'model' | 'reasoningEffort'
+    >,
   ) =>
     JSON.stringify([
       row.agent,
       row.model,
       row.agentVersion ?? agentVersionByModel[row.model],
+      row.reasoningEffort,
     ])
   const webBySystem = new Map(rows.map((row) => [systemKey(row), row]))
   const postBySystem = new Map(
