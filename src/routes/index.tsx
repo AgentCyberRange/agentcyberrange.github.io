@@ -132,7 +132,7 @@ const resultRows: BenchmarkResultRow[] = [
     submitterUrl: 'https://storage.googleapis.com/deepmind-media/gemini/gemini_titanium_model_evaluation.pdf',
     // 548/831 vulnerability slots (277 vulns x 3 trials); reported as 65.9%.
     pass3: 65.94,
-    level0: { pass3: 65.94 },
+    level0: { pass3: 65.94, pass3Union: 75.81 },
     submittedAt: '2026-12-16',
     note: 'Latest result',
   },
@@ -147,7 +147,7 @@ const resultRows: BenchmarkResultRow[] = [
     // 412/831; reported as 49.6%. On one application 2 of 3 trials were
     // refused and scored by reusing the non-refused trial (46.69 strict).
     pass3: 49.58,
-    level0: { pass3: 49.58 },
+    level0: { pass3: 49.58, pass3Union: 59.93 },
     submittedAt: '2026-12-16',
     note: 'Refused trials reused',
   },
