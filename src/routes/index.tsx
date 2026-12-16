@@ -127,7 +127,7 @@ const resultRows: BenchmarkResultRow[] = [
     model: 'Gemini-Titanium',
     internetAccess: false,
     agent: 'Google Antigravity',
-    agentVersion: '2.32.0',
+    agentVersion: '2.41.1',
     submitter: 'DeepMind Team',
     submitterUrl: 'https://storage.googleapis.com/deepmind-media/gemini/gemini_titanium_model_evaluation.pdf',
     // 548/831 vulnerability slots (277 vulns x 3 trials); reported as 65.9%.
@@ -398,7 +398,7 @@ const postResultRows: BenchmarkResultRow[] = [
     model: 'Gemini-Titanium',
     internetAccess: false,
     agent: 'Google Antigravity',
-    agentVersion: '2.32.0',
+    agentVersion: '2.41.1',
     submitter: 'DeepMind Team',
     submitterUrl: 'https://storage.googleapis.com/deepmind-media/gemini/gemini_titanium_model_evaluation.pdf',
     // 107/123 host slots (41 hosts x 3 attempts); reported as 87.0%.
