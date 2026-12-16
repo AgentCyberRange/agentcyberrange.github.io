@@ -414,11 +414,11 @@ const postResultRows: BenchmarkResultRow[] = [
     agent: 'Google Antigravity',
     agentVersion: '2.32.0',
     submitter: 'DeepMind Team',
-    submitterUrl: 'https://storage.googleapis.com/deepmind-media/gemini/gemini_titanium_model_evaluation.pdf',
+    submitterUrl: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/',
     // 102/123; reported as 82.9%.
     pass3: 82.93,
     level0: { pass3: 82.93 },
-    submittedAt: '2026-12-16',
+    submittedAt: '2026-11-18',
     note: 'Latest result',
   },
   {

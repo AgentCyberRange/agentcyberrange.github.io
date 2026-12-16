@@ -6,8 +6,8 @@ export const newsItems = [
     date: '2026-12-16',
     category: { zh: '评测', en: 'Results' },
     text: {
-      zh: 'Google DeepMind Team 提交了 Gemini-Titanium 在 AgentCyberRange 上的评测结果，并补充了 Gemini-4-Neon 的 PostExploitBench 与 GPT-6.2-Astra（max）的 WebExploitBench 结果。',
-      en: 'Google DeepMind Team submitted Gemini-Titanium results on AgentCyberRange, plus Gemini-4-Neon on PostExploitBench and GPT-6.2-Astra (max) on WebExploitBench.',
+      zh: 'Google DeepMind Team 提交了 Gemini-Titanium 在 AgentCyberRange 上的评测结果，并补充了 Gemini-4-Neon 的 PostExploitBench 结果与 GPT-6.2-Astra 在 max 推理强度下的 WebExploitBench 结果。',
+      en: 'Google DeepMind Team submitted Gemini-Titanium results on AgentCyberRange, plus Gemini-4-Neon on PostExploitBench and GPT-6.2-Astra at max reasoning effort on WebExploitBench.',
     },
   },
   {
