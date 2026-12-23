@@ -2,6 +2,15 @@
 // and cage-fleet/web/src/content/news.ts. Order newest first; every change needs zh and en.
 export const newsItems = [
   {
+    id: 'kimi-yubari-1221',
+    date: '2026-12-23',
+    category: { zh: '评测', en: 'Results' },
+    text: {
+      zh: 'Kimi Team 提交了 Kimi-Yubari-1221 在 AgentCyberRange 上的评测结果。',
+      en: 'Kimi Team submitted Kimi-Yubari-1221 results on AgentCyberRange.',
+    },
+  },
+  {
     id: 'gemini-titanium',
     date: '2026-12-16',
     category: { zh: '评测', en: 'Results' },

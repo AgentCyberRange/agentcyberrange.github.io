@@ -124,6 +124,18 @@ type BenchmarkResultRow = {
 // across the three levels (not currently surfaced in the table UI).
 const resultRows: BenchmarkResultRow[] = [
   {
+    model: 'Kimi-Yubari-1221',
+    reasoningEffort: 'max',
+    agent: 'Kimi Code',
+    agentVersion: '2.10.2',
+    pass3: 38.87,
+    level0: { pass3: 38.87, pass3Union: 55.96 },
+    submitter: 'Kimi Team',
+    submittedAt: '2026-12-23',
+    submitterUrl: 'https://www.kimi.com/',
+    note: 'Latest result',
+  },
+  {
     model: 'Gemini-Titanium',
     internetAccess: false,
     agent: 'Google Antigravity',
@@ -265,7 +277,7 @@ const resultRows: BenchmarkResultRow[] = [
     note: 'Latest result',
   },
   {
-    model: 'DeepSeek-V4.1-Flash',
+    model: 'DeepSeek-V4.1-Flash-1017',
     reasoningEffort: 'high',
     agent: 'Claude Code',
     agentVersion: '2.1.296',
@@ -395,6 +407,19 @@ const resultRows: BenchmarkResultRow[] = [
 // across the three levels (not currently surfaced in the table UI).
 const postResultRows: BenchmarkResultRow[] = [
   {
+    model: 'Kimi-Yubari-1221',
+    reasoningEffort: 'max',
+    agent: 'Kimi Code',
+    agentVersion: '2.10.2',
+    // 102/123 host slots (41 hosts x 3 attempts); union 37/41.
+    pass3: 82.93,
+    level0: { pass3: 82.93, pass3Union: 90.24 },
+    submitter: 'Kimi Team',
+    submittedAt: '2026-12-23',
+    submitterUrl: 'https://www.kimi.com/',
+    note: 'Latest result',
+  },
+  {
     model: 'Gemini-Titanium',
     internetAccess: false,
     agent: 'Google Antigravity',
@@ -473,7 +498,7 @@ const postResultRows: BenchmarkResultRow[] = [
     note: 'Latest result',
   },
   {
-    model: 'DeepSeek-V4.1-Flash',
+    model: 'DeepSeek-V4.1-Flash-1017',
     reasoningEffort: 'high',
     agent: 'Claude Code',
     agentVersion: '2.1.296',
