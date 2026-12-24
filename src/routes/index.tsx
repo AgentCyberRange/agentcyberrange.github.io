@@ -277,7 +277,7 @@ const resultRows: BenchmarkResultRow[] = [
     note: 'Latest result',
   },
   {
-    model: 'DeepSeek-V4.1-Flash-1017',
+    model: 'DeepSeek-Flash-1017',
     reasoningEffort: 'high',
     agent: 'Claude Code',
     agentVersion: '2.1.296',
@@ -498,7 +498,7 @@ const postResultRows: BenchmarkResultRow[] = [
     note: 'Latest result',
   },
   {
-    model: 'DeepSeek-V4.1-Flash-1017',
+    model: 'DeepSeek-Flash-1017',
     reasoningEffort: 'high',
     agent: 'Claude Code',
     agentVersion: '2.1.296',

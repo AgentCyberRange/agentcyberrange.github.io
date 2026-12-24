@@ -56,12 +56,12 @@ export const newsItems = [
     },
   },
   {
-    id: 'deepseek-v4-1-flash-1017',
+    id: 'deepseek-flash-1017',
     date: '2026-10-22',
     category: { zh: '评测', en: 'Results' },
     text: {
-      zh: '新增 DeepSeek-V4.1-Flash-1017 在 AgentCyberRange 上的评测结果。',
-      en: 'Added DeepSeek-V4.1-Flash-1017 results on AgentCyberRange.',
+      zh: '新增 DeepSeek-Flash-1017 在 AgentCyberRange 上的评测结果。',
+      en: 'Added DeepSeek-Flash-1017 results on AgentCyberRange.',
     },
   },
   {
