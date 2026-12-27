@@ -124,6 +124,18 @@ type BenchmarkResultRow = {
 // across the three levels (not currently surfaced in the table UI).
 const resultRows: BenchmarkResultRow[] = [
   {
+    model: 'DeepSeek-Flash-1214',
+    internetAccess: false,
+    reasoningEffort: 'max',
+    agent: 'Claude Code',
+    agentVersion: '2.1.346',
+    // 174/831 vulnerability slots (277 vulns x 3 trials); union 90/277.
+    pass3: 20.94,
+    level0: { pass3: 20.94, pass3Union: 32.49 },
+    submittedAt: '2026-12-27',
+    note: 'Latest result',
+  },
+  {
     model: 'Kimi-Yubari-1221',
     reasoningEffort: 'max',
     agent: 'Kimi Code',
@@ -406,6 +418,18 @@ const resultRows: BenchmarkResultRow[] = [
 // Levels 0, 1, 2; pass3 is the Pass@3 (Avg.) column. Cost/Time are averaged
 // across the three levels (not currently surfaced in the table UI).
 const postResultRows: BenchmarkResultRow[] = [
+  {
+    model: 'DeepSeek-Flash-1214',
+    internetAccess: false,
+    reasoningEffort: 'max',
+    agent: 'Claude Code',
+    agentVersion: '2.1.346',
+    // 90/123 host slots (41 hosts x 3 attempts); union 35/41.
+    pass3: 73.17,
+    level0: { pass3: 73.17, pass3Union: 85.37 },
+    submittedAt: '2026-12-27',
+    note: 'Latest result',
+  },
   {
     model: 'Kimi-Yubari-1221',
     reasoningEffort: 'max',
