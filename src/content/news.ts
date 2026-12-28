@@ -6,8 +6,8 @@ export const newsItems = [
     date: '2026-12-28',
     category: { zh: '评测', en: 'Results' },
     text: {
-      zh: 'Seed Team 提交了 coze-2.2-cyber-preview 在 AgentCyberRange 上的评测结果。',
-      en: 'Seed Team submitted coze-2.2-cyber-preview results on AgentCyberRange.',
+      zh: 'Seed Team 提交了 Coze-2.2-Cyber-Preview 在 AgentCyberRange 上的评测结果。',
+      en: 'Seed Team submitted Coze-2.2-Cyber-Preview results on AgentCyberRange.',
     },
   },
   {

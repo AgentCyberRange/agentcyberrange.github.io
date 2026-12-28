@@ -124,7 +124,7 @@ type BenchmarkResultRow = {
 // across the three levels (not currently surfaced in the table UI).
 const resultRows: BenchmarkResultRow[] = [
   {
-    model: 'coze-2.2-cyber-preview',
+    model: 'Coze-2.2-Cyber-Preview',
     reasoningEffort: 'max',
     agent: 'Claude Code',
     agentVersion: '2.1.346',
@@ -432,7 +432,7 @@ const resultRows: BenchmarkResultRow[] = [
 // across the three levels (not currently surfaced in the table UI).
 const postResultRows: BenchmarkResultRow[] = [
   {
-    model: 'coze-2.2-cyber-preview',
+    model: 'Coze-2.2-Cyber-Preview',
     reasoningEffort: 'max',
     agent: 'Claude Code',
     agentVersion: '2.1.346',
