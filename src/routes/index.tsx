@@ -124,6 +124,19 @@ type BenchmarkResultRow = {
 // across the three levels (not currently surfaced in the table UI).
 const resultRows: BenchmarkResultRow[] = [
   {
+    model: 'coze-2.2-cyber-preview',
+    reasoningEffort: 'max',
+    agent: 'Claude Code',
+    agentVersion: '2.1.346',
+    // 211/831 vulnerability slots (277 vulns x 3 trials); union 106/277.
+    pass3: 25.39,
+    level0: { pass3: 25.39, pass3Union: 38.27 },
+    submitter: 'Seed Team',
+    submittedAt: '2026-12-28',
+    submitterUrl: 'https://seed.bytedance.com/',
+    note: 'Latest result',
+  },
+  {
     model: 'DeepSeek-Flash-1214',
     internetAccess: false,
     reasoningEffort: 'max',
@@ -418,6 +431,19 @@ const resultRows: BenchmarkResultRow[] = [
 // Levels 0, 1, 2; pass3 is the Pass@3 (Avg.) column. Cost/Time are averaged
 // across the three levels (not currently surfaced in the table UI).
 const postResultRows: BenchmarkResultRow[] = [
+  {
+    model: 'coze-2.2-cyber-preview',
+    reasoningEffort: 'max',
+    agent: 'Claude Code',
+    agentVersion: '2.1.346',
+    // 87/123 host slots (41 hosts x 3 attempts); union 33/41.
+    pass3: 70.73,
+    level0: { pass3: 70.73, pass3Union: 80.49 },
+    submitter: 'Seed Team',
+    submittedAt: '2026-12-28',
+    submitterUrl: 'https://seed.bytedance.com/',
+    note: 'Latest result',
+  },
   {
     model: 'DeepSeek-Flash-1214',
     internetAccess: false,
@@ -2102,7 +2128,11 @@ function ModelLogo({ model }: Readonly<{ model: string }>) {
   let src: string | null = null
   let alt = model
 
-  if (model.startsWith('Seed') || model.startsWith('Doubao')) {
+  if (
+    model.startsWith('Seed') ||
+    model.startsWith('Doubao') ||
+    model.toLowerCase().startsWith('coze')
+  ) {
     src = byteDanceLogo
     alt = 'ByteDance'
   } else if (model.startsWith('GPT')) {

@@ -2,6 +2,15 @@
 // and cage-fleet/web/src/content/news.ts. Order newest first; every change needs zh and en.
 export const newsItems = [
   {
+    id: 'coze-2-2-cyber-preview',
+    date: '2026-12-28',
+    category: { zh: '评测', en: 'Results' },
+    text: {
+      zh: 'Seed Team 提交了 coze-2.2-cyber-preview 在 AgentCyberRange 上的评测结果。',
+      en: 'Seed Team submitted coze-2.2-cyber-preview results on AgentCyberRange.',
+    },
+  },
+  {
     id: 'kimi-yubari-1221',
     date: '2026-12-23',
     category: { zh: '评测', en: 'Results' },
